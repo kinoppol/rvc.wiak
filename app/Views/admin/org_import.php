@@ -40,7 +40,7 @@ $roleChip = function (string $code) use ($roles): string {
         อ่านแผนผังจากหน้าโครงสร้างบุคลากรของ RMS แล้วสร้างฝ่าย / งาน / แผนกที่ยังไม่มี และกำหนดบทบาทให้ผู้ใช้ตามตำแหน่งในแผนผัง —
         ระบบจะแสดงตัวอย่างก่อน ยังไม่บันทึกอะไรจนกว่าจะกดยืนยัน
       </div>
-      <form method="post" action="<?= Url::to('/admin/org-import/preview') ?>" class="d-flex flex-column gap-2">
+      <form method="post" action="<?= Url::to('/admin/org-import/preview') ?>" data-busy-overlay="กำลังดึงแผนผังจาก RMS" data-busy-steps="เชื่อมต่อ RMS|ดาวน์โหลดหน้าโครงสร้างบุคลากร|วิเคราะห์แผนผังและจับคู่รายชื่อ|เตรียมตัวอย่าง" class="d-flex flex-column gap-2">
         <?= Csrf::field() ?>
         <label class="form-label" style="font-size:.82rem">URL หน้าโครงสร้างบุคลากร</label>
         <div class="d-flex gap-2 flex-wrap">
@@ -91,7 +91,7 @@ $roleChip = function (string $code) use ($roles): string {
       <?php endforeach; ?>
     </div>
 
-    <form method="post" action="<?= Url::to('/admin/org-import/apply') ?>" class="d-flex flex-column gap-3"
+    <form method="post" action="<?= Url::to('/admin/org-import/apply') ?>" data-busy-overlay="กำลังนำเข้าโครงสร้าง" data-busy-steps="ดึงแผนผังจาก RMS อีกครั้ง|ตรวจว่าตรงกับตัวอย่าง|สร้างฝ่าย / งาน / แผนก|กำหนดบทบาทผู้ใช้" class="d-flex flex-column gap-3"
           onsubmit="return confirm('ยืนยันนำเข้าโครงสร้างตามตัวอย่างนี้?')">
       <?= Csrf::field() ?>
       <input type="hidden" name="fingerprint" value="<?= View::e($fingerprint) ?>">

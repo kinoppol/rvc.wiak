@@ -711,3 +711,90 @@
     }
   });
 })();
+
+// Busy overlay for slow full-page POSTs (form[data-busy-overlay]): a spinner,
+// time-based step captions and elapsed time while the server works, and the
+// form's buttons disabled so it can't be sent twice. Shown only after any
+// confirm()/validation handler has had its say (setTimeout 0 + defaultPrevented).
+// Like other overlays, there is no backdrop/Escape close; the page navigates away.
+(function () {
+  var overlay, timer, stepTimer;
+
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "busy-overlay";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "alertdialog");
+    overlay.setAttribute("aria-live", "polite");
+    overlay.innerHTML =
+      '<div class="busy-box">' +
+        '<div class="busy-spin" aria-hidden="true"></div>' +
+        '<p class="busy-title"></p>' +
+        '<div class="busy-step"></div>' +
+        '<div class="busy-bar" aria-hidden="true"></div>' +
+        '<div class="busy-meta">ผ่านไป <span class="busy-time">0:00</span> นาที</div>' +
+        '<div class="busy-warn">กรุณาอย่าปิดหรือรีเฟรชหน้านี้จนกว่าจะเสร็จ</div>' +
+      "</div>";
+    document.body.appendChild(overlay);
+  }
+
+  function show(form) {
+    if (!overlay) build();
+    var steps = (form.getAttribute("data-busy-steps") || "กำลังดำเนินการ").split("|");
+    var stepEl = overlay.querySelector(".busy-step");
+    var timeEl = overlay.querySelector(".busy-time");
+    var warnEl = overlay.querySelector(".busy-warn");
+    overlay.querySelector(".busy-title").textContent = form.getAttribute("data-busy-overlay") || "กำลังดำเนินการ";
+    stepEl.textContent = steps[0] + "…";
+    warnEl.textContent = "กรุณาอย่าปิดหรือรีเฟรชหน้านี้จนกว่าจะเสร็จ";
+    timeEl.textContent = "0:00";
+    overlay.hidden = false;
+
+    var start = Date.now();
+    var i = 0;
+    clearInterval(timer); clearInterval(stepTimer);
+    timer = setInterval(function () {
+      var s = Math.floor((Date.now() - start) / 1000);
+      timeEl.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      if (s === 90) warnEl.textContent = "ใช้เวลานานกว่าปกติ ระบบยังทำงานอยู่ กรุณารอ";
+    }, 1000);
+    // Advance a step every ~6 s and stay on the last one (never loop back).
+    stepTimer = setInterval(function () {
+      if (i >= steps.length - 1) return;
+      i++;
+      stepEl.classList.add("is-fading");
+      setTimeout(function () {
+        stepEl.textContent = steps[i] + "…";
+        stepEl.classList.remove("is-fading");
+      }, 300);
+    }, 6000);
+
+    // Disable only after the submit has gone out, or the button's name/value
+    // would drop out of the POST.
+    form.querySelectorAll("button, input[type=submit]").forEach(function (b) { b.disabled = true; });
+  }
+
+  function hide() {
+    clearInterval(timer); clearInterval(stepTimer);
+    if (overlay) overlay.hidden = true;
+    document.querySelectorAll("form[data-busy-overlay] [disabled][data-busy-disabled]").forEach(function (b) {
+      b.disabled = false;
+      b.removeAttribute("data-busy-disabled");
+    });
+  }
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest && e.target.closest("form[data-busy-overlay]");
+    if (!form || form.hasAttribute("data-ajax-form")) return;
+    setTimeout(function () {
+      if (e.defaultPrevented) return;
+      form.querySelectorAll("button:not([disabled]), input[type=submit]:not([disabled])").forEach(function (b) {
+        b.setAttribute("data-busy-disabled", "1");
+      });
+      show(form);
+    }, 0);
+  });
+
+  // Back from bfcache: don't leave the overlay up.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) hide(); });
+})();

@@ -349,3 +349,28 @@ body::before {
 .room-color-dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--bs-border-color); }
 .room-color-input:checked + .room-color-dot { border-color: var(--bs-body-bg); box-shadow: 0 0 0 2px var(--bs-body-color); }
 [data-room-equip][hidden] { display: none !important; }
+
+/* Busy overlay for slow full-page POSTs (migrations, syncs, imports): form[data-busy-overlay] in app.js */
+.busy-overlay { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: rgba(15,23,42,.55); backdrop-filter: blur(4px); animation: busyIn .2s ease-out; }
+.busy-overlay[hidden] { display: none; }
+.busy-box { background: #fff; color: #0f172a; border-radius: 20px; padding: 28px 32px; width: min(420px, 90vw); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.busy-spin { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; border: 5px solid #e2e8f0; border-top-color: #2563eb; animation: spin .9s linear infinite; }
+.busy-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
+.busy-step { min-height: 1.5em; color: #475569; transition: opacity .3s; }
+.busy-step.is-fading { opacity: 0; }
+.busy-bar { height: 6px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin: 16px 0 10px; }
+.busy-bar::before { content: ""; display: block; height: 100%; width: 40%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #7c3aed); animation: busyBar 1.4s ease-in-out infinite; }
+.busy-meta { font-size: .85rem; color: #64748b; }
+.busy-warn { font-size: .85rem; color: #b45309; margin-top: 8px; }
+[data-bs-theme="dark"] .busy-box { background: #1e293b; color: #e2e8f0; }
+[data-bs-theme="dark"] .busy-spin { border-color: #334155; border-top-color: #3b82f6; }
+[data-bs-theme="dark"] .busy-bar { background: #334155; }
+[data-bs-theme="dark"] .busy-step { color: #cbd5e1; }
+[data-bs-theme="dark"] .busy-meta { color: #94a3b8; }
+[data-bs-theme="dark"] .busy-warn { color: #fbbf24; }
+@keyframes busyBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes busyIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .busy-spin, .busy-bar::before { animation-duration: 3s; }
+  .busy-overlay { animation: none; }
+}

@@ -167,10 +167,10 @@ use App\Core\View;
         <div class="text-body-secondary" style="font-size:.72rem">เว้นว่างเพื่อใช้ข้อความเริ่มต้น: “<?= View::e($oaButtonLabelDefault) ?>”</div>
 
         <label class="form-label mt-1" style="font-size:.82rem">Authorization endpoint</label>
-        <input type="text" name="authorize_url" class="form-control form-control-sm" style="max-width:420px;font-family:ui-monospace,monospace" value="<?= View::e($oaAuthorizeUrl) ?>" placeholder="http://workspace.rvc.ac.th/oa/index.php" required>
+        <input type="text" name="authorize_url" class="form-control form-control-sm" style="max-width:420px;font-family:ui-monospace,monospace" value="<?= View::e($oaAuthorizeUrl) ?>" placeholder="https://workspace.rvc.ac.th/oa/index.php" required>
 
         <label class="form-label mt-1" style="font-size:.82rem">Token verify endpoint</label>
-        <input type="text" name="verify_token_url" class="form-control form-control-sm" style="max-width:420px;font-family:ui-monospace,monospace" value="<?= View::e($oaVerifyUrl) ?>" placeholder="http://workspace.rvc.ac.th/oa/api/verify_token.php" required>
+        <input type="text" name="verify_token_url" class="form-control form-control-sm" style="max-width:420px;font-family:ui-monospace,monospace" value="<?= View::e($oaVerifyUrl) ?>" placeholder="https://workspace.rvc.ac.th/oa/api/verify_token.php" required>
 
         <label class="form-label mt-1" style="font-size:.82rem">client_id</label>
         <input type="text" name="client_id" class="form-control form-control-sm" style="max-width:220px" value="<?= View::e($oaClientId) ?>" required>
@@ -263,11 +263,11 @@ use App\Core\View;
       </div>
 
       <div class="d-flex gap-2 flex-wrap">
-        <form method="post" action="<?= Url::to('/admin/settings/oa-sync') ?>">
+        <form method="post" action="<?= Url::to('/admin/settings/oa-sync') ?>" data-busy-overlay="กำลังซิงค์ผู้ใช้จาก RVC-ONE" data-busy-steps="เชื่อมต่อ RVC-ONE|ดึงรายชื่อผู้ใช้|บันทึกข้อมูลผู้ใช้|สรุปผลการซิงค์">
           <?= Csrf::field() ?>
           <button type="submit" class="btn btn-sm btn-primary" <?= $oaSecretSet ? '' : 'disabled' ?>><i class="bi bi-arrow-repeat"></i> ซิงค์เฉพาะที่เปลี่ยนแปลง</button>
         </form>
-        <form method="post" action="<?= Url::to('/admin/settings/oa-sync') ?>" onsubmit="return confirm('ดึงรายชื่อผู้ใช้ทั้งหมดจาก RVC-ONE ใหม่?')">
+        <form method="post" action="<?= Url::to('/admin/settings/oa-sync') ?>" data-busy-overlay="กำลังซิงค์ผู้ใช้จาก RVC-ONE" data-busy-steps="เชื่อมต่อ RVC-ONE|ดึงรายชื่อผู้ใช้|บันทึกข้อมูลผู้ใช้|สรุปผลการซิงค์" onsubmit="return confirm('ดึงรายชื่อผู้ใช้ทั้งหมดจาก RVC-ONE ใหม่?')">
           <?= Csrf::field() ?>
           <input type="hidden" name="full" value="1">
           <button type="submit" class="btn btn-sm btn-outline-primary" <?= $oaSecretSet ? '' : 'disabled' ?>><i class="bi bi-cloud-download"></i> ซิงค์ทั้งหมดใหม่</button>
@@ -339,7 +339,7 @@ use App\Core\View;
         <div class="text-body-secondary mb-3" style="font-size:.8rem">ยังไม่เคยซิงค์ข้อมูล</div>
       <?php endif; ?>
 
-      <form method="post" action="<?= Url::to('/admin/settings/sync') ?>">
+      <form method="post" action="<?= Url::to('/admin/settings/sync') ?>" data-busy-overlay="กำลังซิงค์ผู้ใช้จาก RMS" data-busy-steps="เชื่อมต่อ RMS|ดึงรายชื่อบุคลากร|บันทึกข้อมูลผู้ใช้|ดาวน์โหลดรูปประจำตัว|สรุปผลการซิงค์">
         <?= Csrf::field() ?>
         <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-cloud-download"></i> ซิงค์ข้อมูลผู้ใช้ตอนนี้</button>
       </form>

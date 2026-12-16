@@ -32,7 +32,7 @@ use App\Models\Migration;
             <div class="list-group-item d-flex align-items-center gap-2" style="font-size:.82rem">
               <i class="bi bi-file-earmark-code text-warning"></i>
               <code class="flex-fill"><?= View::e($f) ?></code>
-              <form method="post" action="<?= Url::to('/admin/migrations/run') ?>">
+              <form method="post" action="<?= Url::to('/admin/migrations/run') ?>" data-busy-overlay="กำลังรัน migration" data-busy-steps="อ่านไฟล์ migration|ปรับโครงสร้างฐานข้อมูล|บันทึกผลการรัน">
                 <?= Csrf::field() ?>
                 <input type="hidden" name="filename" value="<?= View::e($f) ?>">
                 <button type="submit" class="btn btn-sm btn-outline-primary"
@@ -44,7 +44,7 @@ use App\Models\Migration;
           <?php endforeach; ?>
         </div>
 
-        <form method="post" action="<?= Url::to('/admin/migrations/run') ?>">
+        <form method="post" action="<?= Url::to('/admin/migrations/run') ?>" data-busy-overlay="กำลังรัน migration" data-busy-steps="อ่านไฟล์ migration|ปรับโครงสร้างฐานข้อมูล|บันทึกผลการรัน">
           <?= Csrf::field() ?>
           <input type="hidden" name="filename" value="all">
           <button type="submit" class="btn btn-sm btn-primary"

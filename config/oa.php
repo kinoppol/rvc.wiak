@@ -16,10 +16,10 @@
 return [
     // Where the browser is sent to authenticate (password + optional OTP +
     // first-time consent screen).
-    'authorize_url' => 'http://workspace.rvc.ac.th/oa/index.php',
+    'authorize_url' => 'https://workspace.rvc.ac.th/oa/index.php',
 
     // Server-to-server endpoint that turns a callback token into a user object.
-    'verify_token_url' => 'http://workspace.rvc.ac.th/oa/api/verify_token.php',
+    'verify_token_url' => 'https://workspace.rvc.ac.th/oa/api/verify_token.php',
 
     // Registered with the gateway for this app.
     'client_id' => 'wiak',
@@ -37,7 +37,7 @@ return [
     // need a client_secret — that one is a real secret and must never be
     // committed here: set the OA_CLIENT_SECRET environment variable, or add
     // 'oa' => ['client_secret' => '...'] to the git-ignored config/config.php.
-    'users_url' => 'http://workspace.rvc.ac.th/oa/api/users.php',
+    'users_url' => 'https://workspace.rvc.ac.th/oa/api/users.php',
 
     // User types this app is licensed for at the gateway (staff | student | all).
     'sync_type' => 'staff',

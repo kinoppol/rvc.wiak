@@ -203,6 +203,9 @@ final class OaUserSync
                 continue;
             }
 
+            if ($status >= 300 && $status < 400) {
+                throw new RuntimeException("RVC-ONE เปลี่ยนเส้นทางคำขอ (HTTP {$status}) — ตรวจสอบว่า users_url ใช้ https://");
+            }
             $data = json_decode((string) $body, true);
             if (!is_array($data)) {
                 throw new RuntimeException("ข้อมูลจาก RVC-ONE ไม่ใช่ JSON ที่ถูกต้อง (HTTP {$status})");

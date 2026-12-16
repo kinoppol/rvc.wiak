@@ -147,14 +147,22 @@ final class Oa
             CURLOPT_TIMEOUT        => max(3, $timeout),
             CURLOPT_FOLLOWLOCATION => false,
         ]);
-        $body  = curl_exec($ch);
-        $errno = curl_errno($ch);
+        $body   = curl_exec($ch);
+        $errno  = curl_errno($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
         // Don't log token_id / token_key. A transport failure is just a failed
         // login — the caller turns null into a 401.
         if ($errno !== 0 || !is_string($body)) {
             self::$lastError = 'transport';
+            return null;
+        }
+        // Not followed on purpose (it would resend the Basic credentials). In
+        // practice this is Cloudflare upgrading http:// to https://, so the
+        // configured verify_token_url needs fixing.
+        if ($status >= 300 && $status < 400) {
+            self::$lastError = 'redirect';
             return null;
         }
 
