@@ -130,6 +130,9 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         <a class="side-link <?= $currentPath === Url::to('/admin/migrations') ? 'active' : '' ?>" href="<?= Url::to('/admin/migrations') ?>">
           <i class="bi bi-database-gear"></i><span class="flex-fill">Migration ฐานข้อมูล</span>
         </a>
+        <a class="side-link <?= $currentPath === Url::to('/admin/update') ? 'active' : '' ?>" href="<?= Url::to('/admin/update') ?>">
+          <i class="bi bi-cloud-arrow-down"></i><span class="flex-fill">อัปเดตระบบ</span>
+        </a>
         <a class="side-link <?= $currentPath === Url::to('/admin/desktop-releases') ? 'active' : '' ?>" href="<?= Url::to('/admin/desktop-releases') ?>">
           <i class="bi bi-box-seam"></i><span class="flex-fill">ไฟล์ติดตั้งแอป</span>
         </a>

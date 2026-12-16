@@ -12,6 +12,7 @@ use App\Controllers\DesktopApiController;
 use App\Controllers\DesktopController;
 use App\Controllers\DesktopReleaseController;
 use App\Controllers\MigrationController;
+use App\Controllers\SystemUpdateController;
 use App\Controllers\OaAuthController;
 use App\Controllers\OrgController;
 use App\Controllers\OrgImportController;
@@ -128,6 +129,9 @@ $router->get('/admin/audit', [AdminController::class, 'auditLog']);
 
 $router->get('/admin/migrations', [MigrationController::class, 'index']);
 $router->post('/admin/migrations/run', [MigrationController::class, 'run']);
+$router->get('/admin/update', [SystemUpdateController::class, 'index']);
+$router->post('/admin/update/check', [SystemUpdateController::class, 'check']);
+$router->post('/admin/update/run', [SystemUpdateController::class, 'run']);
 
 $router->get('/avatar/{id}', [AvatarController::class, 'show']);
 

@@ -43,6 +43,8 @@ ini_set('display_errors', !empty($config['app']['debug']) ? '1' : '0');
 App\Core\Database::configure($config['db']);
 App\Core\Upload::configure($config['upload']);
 App\Core\Oa::configure($config['oa']);
+// The /admin/update button; set 'self_update' => false in config/config.php to turn it off.
+App\Services\SelfUpdate::configure(($config['self_update'] ?? true) !== false);
 
 // No session for CLI scripts (cli/oa-user-sync.php under cron), nor for the
 // desktop API: it uses bearer tokens, and each cookie-less poll would otherwise
